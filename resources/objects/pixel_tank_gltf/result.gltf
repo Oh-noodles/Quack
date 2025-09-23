@@ -1,0 +1,362 @@
+{
+    "asset": {
+        "version": "2.0",
+        "generator": "Open Asset Import Library (assimp v5.2.cf7d3637)"
+    },
+    "extensionsUsed": [
+        "KHR_materials_unlit",
+        "KHR_materials_volume",
+        "FB_ngon_encoding"
+    ],
+    "accessors": [
+        {
+            "bufferView": 0,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 594,
+            "type": "VEC3",
+            "max": [
+                62.5,
+                93.75,
+                100.0
+            ],
+            "min": [
+                -62.5,
+                0.0,
+                -118.75
+            ]
+        },
+        {
+            "bufferView": 1,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 594,
+            "type": "VEC3",
+            "max": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "min": [
+                -1.0,
+                -1.0,
+                -1.0
+            ]
+        },
+        {
+            "bufferView": 2,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 594,
+            "type": "VEC2",
+            "max": [
+                0.984375,
+                1.0
+            ],
+            "min": [
+                -0.0,
+                0.0
+            ]
+        },
+        {
+            "bufferView": 3,
+            "byteOffset": 0,
+            "componentType": 5125,
+            "count": 594,
+            "type": "SCALAR",
+            "max": [
+                593
+            ],
+            "min": [
+                0
+            ]
+        },
+        {
+            "bufferView": 4,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 396,
+            "type": "VEC3",
+            "max": [
+                50.0,
+                56.25,
+                100.0
+            ],
+            "min": [
+                -50.0,
+                0.0,
+                -62.5
+            ]
+        },
+        {
+            "bufferView": 5,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 396,
+            "type": "VEC3",
+            "max": [
+                1.0,
+                1.0,
+                1.0
+            ],
+            "min": [
+                -1.0,
+                -1.0,
+                -1.0
+            ]
+        },
+        {
+            "bufferView": 6,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 396,
+            "type": "VEC2",
+            "max": [
+                1.0,
+                1.0
+            ],
+            "min": [
+                0.109375,
+                0.0
+            ]
+        },
+        {
+            "bufferView": 7,
+            "byteOffset": 0,
+            "componentType": 5125,
+            "count": 396,
+            "type": "SCALAR",
+            "max": [
+                395
+            ],
+            "min": [
+                0
+            ]
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 35640,
+            "uri": "result.bin"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 7128,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 7128,
+            "byteLength": 7128,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 14256,
+            "byteLength": 4752,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 19008,
+            "byteLength": 2376,
+            "target": 34963
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 21384,
+            "byteLength": 4752,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 26136,
+            "byteLength": 4752,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 30888,
+            "byteLength": 3168,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 34056,
+            "byteLength": 1584,
+            "target": 34963
+        }
+    ],
+    "images": [
+        {
+            "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAFVBMVEXCw8cA5DaDdpxfV08Ah1EdK1MAAAD7HpxKAAAB8ElEQVR42tWVsW7bMBRFD2m6WxER/oCoylrUjtVmK+BBv9APCAz4rzp17JIP6OC5AA272QpUcDoXkexkSiSxA2VbsSVrMFCgBAVQ4NV9974nPooJ9cOgMURIWsbpANW0EQLf0P9Cg+gM8qujIod+AV8BPtUDZkXeIwTMMQaAAUcYWjUcA/wvDM/dFoYPbQxZG8PlyS5aNYg2Bv27jcG7b2FIT3XxnlM0yFn8S3gA8waGMZ87+d3RozcMLtbBOaObpuM/K/KhX9xNu02AoV/cFDkQS78GEEvHcAU/X9Ux6NUYgBhZ221USoywCPQqqAVYwBpU3xb36zoNBiCCpKFiIsJLTWeA8FxCDxMlXGsozLwhD1mJDEUDoOOCF0b6eIcyFRr+ADK0KQJIAP0ixFS9BWwCJPIAIHbr7jsIIEaTOFk+ICZPXyoR8wmxsJu3AFDcjquA+X43lE+3Scp2rr8Di2pPFeHFiw/yXiy8UoML8SPcd25TW83DdbHES7dT+qa8brZ/1GvDaDfVebTbTDSIaK+IZ0u8FJzXABQ2e6iKPtustEuq9Hmc195RpRMlsR8fagudCFcsf/loGE1RGahMvfGXuQF1WWyqKbERRFXrEbAqNSjwl0neS1n0YdFHSxddJtujJ6GTQh/3lLdb99nZ/At9Ys9AI3YcYwAAAABJRU5ErkJggg=="
+        }
+    ],
+    "materials": [
+        {
+            "name": "M_Tank",
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                    "index": 0
+                },
+                "metallicFactor": 0.0
+            },
+            "extensions": {
+                "KHR_materials_unlit": {}
+            }
+        },
+        {
+            "name": "material"
+        }
+    ],
+    "meshes": [
+        {
+            "name": "tank_M_Tank_0",
+            "primitives": [
+                {
+                    "mode": 4,
+                    "material": 0,
+                    "indices": 3,
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TEXCOORD_0": 2
+                    }
+                }
+            ]
+        },
+        {
+            "name": "tank turret_M_Tank_0",
+            "primitives": [
+                {
+                    "mode": 4,
+                    "material": 0,
+                    "indices": 7,
+                    "attributes": {
+                        "POSITION": 4,
+                        "NORMAL": 5,
+                        "TEXCOORD_0": 6
+                    }
+                }
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "name": "Sketchfab_model",
+            "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                2.220446049250313e-16,
+                -1.0,
+                0.0,
+                0.0,
+                1.0,
+                2.220446049250313e-16,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "children": [
+                1
+            ]
+        },
+        {
+            "name": "9f0aedea06544b4987549015f6be7004.fbx",
+            "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                -1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "children": [
+                2
+            ]
+        },
+        {
+            "name": "RootNode",
+            "children": [
+                3
+            ]
+        },
+        {
+            "name": "tank",
+            "children": [
+                4,
+                5
+            ]
+        },
+        {
+            "name": "tank_M_Tank_0",
+            "mesh": 0
+        },
+        {
+            "name": "tank turret",
+            "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                93.75,
+                -25.0,
+                1.0
+            ],
+            "children": [
+                6
+            ]
+        },
+        {
+            "name": "tank turret_M_Tank_0",
+            "mesh": 1
+        }
+    ],
+    "samplers": [
+        {
+            "magFilter": 9728,
+            "minFilter": 9728
+        }
+    ],
+    "scenes": [
+        {
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "textures": [
+        {
+            "source": 0,
+            "sampler": 0
+        }
+    ],
+    "scene": 0
+}
