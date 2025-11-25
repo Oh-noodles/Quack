@@ -93,8 +93,9 @@ int main() {
   Shader objectShader("src/skeletal_animation/shader.vs", "src/skeletal_animation/shader.fs");
   Shader lightSourceShader("src/skeletal_animation/shader.vs", "src/skeletal_animation/light_source.fs");
 
+  Model loadedModel("resources/objects/anim_zombie/scene.gltf");
   // Model loadedModel("resources/objects/anim_fish/scene.gltf");
-  Model loadedModel("resources/objects/vampire/dancing_vampire.dae");
+  // Model loadedModel("resources/objects/vampire/dancing_vampire.dae");
 
   while (!glfwWindowShouldClose(window)) {
     // update deltaTime
@@ -323,4 +324,8 @@ void processInput(GLFWwindow *window) {
     camera.ProcessKeyboard(LEFT, deltaTime);
   if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
     camera.ProcessKeyboard(RIGHT, deltaTime);
+  if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
+    camera.ProcessKeyboard(UP, deltaTime);
+  if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
+    camera.ProcessKeyboard(DOWN, deltaTime);
 }

@@ -22,21 +22,6 @@ class MyAnimation {
 private:
   map<string, ChannelData> _channelMap;
 
-  glm::mat4 _interpPositionOrScaling(float animationTime,
-                                     vector<aiVectorKey> &positions) {
-    if (positions.size() == 1)
-      return glm::translate(glm::mat4(1.0f),
-                            AssimpGLMHelpers::GetGLMVec(positions[0].mValue));
-
-    int p0Index = getIndex(positions, animationTime);
-    int p1Index = p0Index + 1;
-    float scaleFactor = getScaleFactor(positions[p0Index].mTime,
-                                       positions[p1Index].mTime, animationTime);
-    glm::vec3 finalPosition = glm::mix(
-        AssimpGLMHelpers::GetGLMVec(positions[p0Index].mValue),
-        AssimpGLMHelpers::GetGLMVec(positions[p1Index].mValue), scaleFactor);
-    return glm::translate(glm::mat4(1.0f), finalPosition);
-  }
 
 public:
   double duration;
@@ -95,14 +80,40 @@ public:
     ChannelData *chData = getChannel(boneName);
     if (chData == nullptr)
       assert("can't find channel for bone");
-    return _interpPositionOrScaling(animationTime, chData->positions);
+
+    vector<aiVectorKey> positions = chData->positions;
+    if (positions.size() == 1)
+      return glm::translate(glm::mat4(1.0f),
+                            AssimpGLMHelpers::GetGLMVec(positions[0].mValue));
+
+    int p0Index = getIndex(positions, animationTime);
+    int p1Index = p0Index + 1;
+    float scaleFactor = getScaleFactor(positions[p0Index].mTime,
+                                       positions[p1Index].mTime, animationTime);
+    glm::vec3 finalPosition = glm::mix(
+        AssimpGLMHelpers::GetGLMVec(positions[p0Index].mValue),
+        AssimpGLMHelpers::GetGLMVec(positions[p1Index].mValue), scaleFactor);
+    return glm::translate(glm::mat4(1.0f), finalPosition);
   }
 
   glm::mat4 interpScaling(string boneName, float animationTime) {
     ChannelData *chData = getChannel(boneName);
     if (chData == nullptr)
       assert("can't find channel for bone");
-    return _interpPositionOrScaling(animationTime, chData->scalings);
+
+    vector<aiVectorKey> scalings = chData->scalings;
+    if (scalings.size() == 1)
+      return glm::scale(glm::mat4(1.0f),
+                            AssimpGLMHelpers::GetGLMVec(scalings[0].mValue));
+
+    int p0Index = getIndex(scalings, animationTime);
+    int p1Index = p0Index + 1;
+    float scaleFactor = getScaleFactor(scalings[p0Index].mTime,
+                                       scalings[p1Index].mTime, animationTime);
+    glm::vec3 finalScaling = glm::mix(
+        AssimpGLMHelpers::GetGLMVec(scalings[p0Index].mValue),
+        AssimpGLMHelpers::GetGLMVec(scalings[p1Index].mValue), scaleFactor);
+    return glm::scale(glm::mat4(1.0f), finalScaling);
   }
 
   glm::mat4 interpRotation(string boneName, float animationTime) {
