@@ -1,6 +1,7 @@
 #ifndef SHADER_H
 #define SHADER_H
 
+#include "glm/detail/type_vec.hpp"
 #include <glad/glad.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -80,6 +81,14 @@ class Shader {
 
         void setFloat(const std::string &name, float value) const {
             glUniform1f(glGetUniformLocation(ID, name.c_str()), value);
+        }
+
+        void setVec2(const std::string &name, glm::vec2 value) {
+            glUniform2fv(glGetUniformLocation(ID, name.c_str()), 1, glm::value_ptr(value));
+        }
+
+        void setVec2(const std::string &name, float x, float y) {
+            glUniform2fv(glGetUniformLocation(ID, name.c_str()), 1, glm::value_ptr(glm::vec2(x, y)));
         }
 
         void setVec3(const std::string &name, glm::vec3 value) {

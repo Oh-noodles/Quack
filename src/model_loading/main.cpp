@@ -21,8 +21,8 @@ void setupBoxVertices(unsigned int VAO, unsigned int VBO, unsigned int EBO);
 void renderLightSources(Shader &shader, unsigned int VAO);
 
 // settings
-const unsigned int SCR_WIDTH = 800;
-const unsigned int SCR_HEIGHT = 600;
+const unsigned int SCR_WIDTH = 1200;
+const unsigned int SCR_HEIGHT = 720;
 
 // camera
 Camera camera(glm::vec3(0.0f, 0.0f, 3.0f), glm::vec3(0.0f, 1.0f, 0.0f));
@@ -75,7 +75,7 @@ int main() {
     return -1;
   }
 
-  stbi_set_flip_vertically_on_load(false);
+  stbi_set_flip_vertically_on_load(true);
 
   glEnable(GL_DEPTH_TEST);
 
@@ -90,11 +90,11 @@ int main() {
   Shader objectShader("src/model_loading/shader.vs", "src/model_loading/shader.fs");
   Shader lightSourceShader("src/model_loading/shader.vs", "src/model_loading/light_source.fs");
 
-  // Model loadedModel("resources/objects/backpack/backpack.obj");
+  Model loadedModel("resources/objects/backpack/backpack.obj");
   // Model loadedModel("resources/objects/simple_tank/scene.gltf");
   // Model loadedModel("resources/objects/vampire/dancing_vampire.dae");
   // Model loadedModel("resources/objects/anim_car/scene.gltf");
-  Model loadedModel("resources/objects/blender_cube/blender_cube.gltf");
+  // Model loadedModel("resources/objects/shapes/cube.glb");
   
   while (!glfwWindowShouldClose(window)) {
     // update deltaTime
@@ -247,6 +247,15 @@ void setupBoxVertices(unsigned int VAO, unsigned int VBO, unsigned int EBO) {
   // position attributes
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
   glEnableVertexAttribArray(0);
+
+  // normal attributes
+  glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
+  glEnableVertexAttribArray(1);
+
+  // texCoord attributes
+  glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
+  glEnableVertexAttribArray(2);
+
   // unbind VAO
   glBindVertexArray(0);
 }
@@ -260,6 +269,7 @@ void renderLightSources(Shader &shader, unsigned int VAO) {
   glm::mat4 projection = glm::perspective(camera.fov, (float)SCR_WIDTH/(float)SCR_HEIGHT, 0.1f, 100.0f);
   shader.setMat4("view", view);
   shader.setMat4("projection", projection);
+  shader.setFloat("uTime", static_cast<float>(glfwGetTime()));
 
   for (int i = 0; i < 4; i++) {
     glm::mat4 model = glm::mat4(1.0f);
